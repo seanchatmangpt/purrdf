@@ -46,6 +46,7 @@
     "pkg/purrdf_wasm_bg.wasm.d.ts"
   ],
   "scripts": {
+    "prepack": "node -e \"const fs=require('fs');const m=['pkg/purrdf_jspi.mjs','pkg/purrdf_wasm.js','pkg/purrdf_wasm.d.ts','pkg/purrdf_wasm_bg.wasm','pkg/purrdf_wasm_bg.wasm.d.ts'].filter(f=>!fs.existsSync(f));if(m.length){console.error('prepack refused: missing build output '+m.join(', ')+' (run the wasm build first)');process.exit(1)}\"",
     "check": "npm run typecheck && npm test && npm run smoke:pack",
     "smoke:pack": "node tests/pack-smoke.mjs",
     "test": "node --test tests/*.test.mjs",
@@ -56,7 +57,10 @@
     "typescript": "7.0.2"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=24"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "homepage": "https://github.com/Blackcat-Informatics/purrdf/tree/main/crates/rdf-wasm",
   "bugs": {

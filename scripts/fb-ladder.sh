@@ -191,10 +191,11 @@ else
 fi
 
 if [ "$NO_COURT" -eq 0 ]; then
-    python3 scripts/fb-court.py append --tier t1 --metric "$(awk -v m="$T1_MS" 'BEGIN{print m/1000}')" --verdict "$( [ "$T1_MS" -eq 0 ] && echo SKIP || { [ "$LADDER_RC" -ne 0 ] && echo FAIL || echo PASS; } )" >/dev/null 2>&1 || true
-    python3 scripts/fb-court.py append --tier t2 --metric "$(awk -v m="$T2_MS" 'BEGIN{print m/1000}')" --verdict "$( [ "$T2_MS" -eq 0 ] && echo SKIP || { [ "$LADDER_RC" -ne 0 ] && echo FAIL || echo PASS; } )" >/dev/null 2>&1 || true
-    python3 scripts/fb-court.py append --tier t3 --metric "$(awk -v m="$T3_MS" 'BEGIN{print m/1000}')" --verdict "$( [ "$T3_MS" -eq 0 ] && echo SKIP || { [ "$LADDER_RC" -ne 0 ] && echo FAIL || echo PASS; } )" >/dev/null 2>&1 || true
-    python3 scripts/fb-court.py append --tier total --metric "$(awk -v m="$TOTAL_MS" 'BEGIN{print m/1000}')" --verdict "$( [ "$LADDER_RC" -eq 0 ] && echo PASS || echo FAIL )" >/dev/null 2>&1 || true
+    # Fail closed: a court-append that errors fails the ladder (stderr stays visible).
+    python3 scripts/fb-court.py append --tier t1 --metric "$(awk -v m="$T1_MS" 'BEGIN{print m/1000}')" --verdict "$( [ "$T1_MS" -eq 0 ] && echo SKIP || { [ "$LADDER_RC" -ne 0 ] && echo FAIL || echo PASS; } )" >/dev/null || { echo 'fb-ladder: court append t1 FAILED' >&2; LADDER_RC=1; }
+    python3 scripts/fb-court.py append --tier t2 --metric "$(awk -v m="$T2_MS" 'BEGIN{print m/1000}')" --verdict "$( [ "$T2_MS" -eq 0 ] && echo SKIP || { [ "$LADDER_RC" -ne 0 ] && echo FAIL || echo PASS; } )" >/dev/null || { echo 'fb-ladder: court append t2 FAILED' >&2; LADDER_RC=1; }
+    python3 scripts/fb-court.py append --tier t3 --metric "$(awk -v m="$T3_MS" 'BEGIN{print m/1000}')" --verdict "$( [ "$T3_MS" -eq 0 ] && echo SKIP || { [ "$LADDER_RC" -ne 0 ] && echo FAIL || echo PASS; } )" >/dev/null || { echo 'fb-ladder: court append t3 FAILED' >&2; LADDER_RC=1; }
+    python3 scripts/fb-court.py append --tier total --metric "$(awk -v m="$TOTAL_MS" 'BEGIN{print m/1000}')" --verdict "$( [ "$LADDER_RC" -eq 0 ] && echo PASS || echo FAIL )" >/dev/null || { echo 'fb-ladder: court append total FAILED' >&2; LADDER_RC=1; }
     if ! python3 scripts/fb-court.py check; then
         LADDER_RC=1
     fi
