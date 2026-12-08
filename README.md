@@ -4,11 +4,11 @@ SPDX-License-Identifier: MIT OR Apache-2.0 OR MulanPSL-2.0
 -->
 <p align="center">
   <a href="https://blackcatinformatics.ca/purrdf/">
-    <img src="./docs/purrdf-logo.svg" alt="PurRDF logo — a black cat holding an RDF triple" width="128" height="128">
+    <img src="./docs/purrdf-logo.svg" alt="PurRDF logo: a black cat holding an RDF triple" width="128" height="128">
   </a>
 </p>
 
-<h1 align="center">PurRDF</h1>
+# PurRDF
 
 <p align="center">
   <em>RDF 1.2, reasoning, retrieval, and graph transport — one Rust engine, shared across languages.</em>
@@ -19,18 +19,31 @@ SPDX-License-Identifier: MIT OR Apache-2.0 OR MulanPSL-2.0
 </p>
 
 <p align="center">
-  <a href="https://github.com/Blackcat-Informatics/purrdf/actions/workflows/ci.yaml"><img src="https://github.com/Blackcat-Informatics/purrdf/actions/workflows/ci.yaml/badge.svg" alt="CI"></a>
-  <a href="https://crates.io/crates/purrdf"><img src="https://img.shields.io/crates/v/purrdf.svg?label=crates.io" alt="crates.io"></a>
-  <a href="https://pypi.org/project/purrdf/"><img src="https://img.shields.io/pypi/v/purrdf.svg?label=PyPI" alt="PyPI"></a>
-  <a href="https://www.npmjs.com/package/@blackcatinformatics/purrdf"><img src="https://img.shields.io/npm/v/%40blackcatinformatics%2Fpurrdf.svg?label=npm" alt="npm"></a>
-  <a href="https://doi.org/10.67342/pkg8gpp4no/v1"><img src="https://img.shields.io/badge/DOI-10.67342%2Fpkg8gpp4no%2Fv1-blue" alt="DOI: 10.67342/pkg8gpp4no/v1"></a>
-  <a href="./LICENSING.md"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0%20OR%20MulanPSL--2.0-blue.svg" alt="License: MIT OR Apache-2.0 OR MulanPSL-2.0"></a>
+  <a href="https://github.com/Blackcat-Informatics/purrdf/actions/workflows/ci.yaml">
+    <img src="https://github.com/Blackcat-Informatics/purrdf/actions/workflows/ci.yaml/badge.svg" alt="CI">
+  </a>
+  <a href="https://crates.io/crates/purrdf">
+    <img src="https://img.shields.io/crates/v/purrdf.svg?label=crates.io" alt="crates.io">
+  </a>
+  <a href="https://pypi.org/project/purrdf/">
+    <img src="https://img.shields.io/pypi/v/purrdf.svg?label=PyPI" alt="PyPI">
+  </a>
+  <a href="https://www.npmjs.com/package/@blackcatinformatics/purrdf">
+    <img src="https://img.shields.io/npm/v/%40blackcatinformatics%2Fpurrdf.svg?label=npm" alt="npm">
+  </a>
+  <a href="https://doi.org/10.67342/pkg8gpp4no/v1">
+    <img src="https://img.shields.io/badge/DOI-10.67342%2Fpkg8gpp4no%2Fv1-blue" alt="DOI: 10.67342/pkg8gpp4no/v1">
+  </a>
+  <a href="./LICENSING.md">
+    <img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0%20OR%20MulanPSL--2.0-blue.svg" alt="License">
+  </a>
   <img src="https://img.shields.io/badge/MSRV-1.98-orange.svg" alt="MSRV 1.98">
-  <a href="https://coderabbit.com"><img src="https://img.shields.io/coderabbit/prs/github/Blackcat-Informatics/purrdf?utm_source=oss&utm_medium=github&utm_campaign=Blackcat-Informatics%2Fpurrdf&labelColor=171717&color=FF570A&link=https%3A%2F%2Fcoderabbit.ai&label=CodeRabbit+Reviews"></a>
 </p>
 
 <p align="center">
-  <a href="https://blackcat-informatics.github.io/purrdf/playground/"><img src="https://img.shields.io/badge/RDF--1.2%20playground-try%20it%20live-brightgreen" alt="Try the RDF-1.2 playground in your browser"></a>
+  <a href="https://blackcat-informatics.github.io/purrdf/playground/">
+    <img src="https://img.shields.io/badge/RDF--1.2%20playground-try%20it%20live-brightgreen" alt="Browser playground">
+  </a>
 </p>
 
 <p align="center">
@@ -43,7 +56,18 @@ SPDX-License-Identifier: MIT OR Apache-2.0 OR MulanPSL-2.0
 PurRDF is a Rust toolkit for building applications around knowledge graphs.
 It brings RDF 1.2, SPARQL, validation, reasoning, text and vector retrieval,
 document codecs, and graph transport into one engine. Python, JavaScript /
-WebAssembly, and C call that engine rather than reimplementing it.
+WebAssembly, and C call that engine rather than reimplementing it. The
+workspace is a Cargo workspace with 54 members (`Cargo.toml` `[workspace]`:
+53 crates under `crates/` plus `bindings/python`). The facade crate describes
+itself as "RDF 1.2 implementation, slices, and SHACL/ShEx shape validation"
+(`crates/purrdf/Cargo.toml`, `[package] description`).
+
+**This checkout is a diverged fork.** `docs/RELEASE.md` carries a FORK POSTURE
+notice dated 2026-10-29: the repository is consumed by direct git reference,
+every member manifest declares `publish = false`, and the crates.io release lane
+is retired. `Cargo.toml` pins its own external substrate the same way
+(`avec-arrow = { git = "https://github.com/seanchatmangpt/avec", rev = "20248e4" }`).
+The package badges above describe the upstream Blackcat Informatics publications.
 
 A graph can carry statements about statements, multilingual literals, named
 graphs, provenance, and linked binary content. PurRDF keeps those distinctions
@@ -51,8 +75,8 @@ through querying, validation and the carriers that can represent them; a
 projection that loses information returns a located loss ledger.
 
 **One RDF engine. One behavior. Every language.** The language surfaces expose
-different portions of the toolkit, described below. Every published Rust crate
-also builds for `wasm32-unknown-unknown`.
+different portions of the toolkit, described below. The `make wasm` lane builds
+the release crates for `wasm32-unknown-unknown` (`Makefile`, target `wasm`).
 
 [Try the browser playground](https://blackcat-informatics.github.io/purrdf/playground/)
 · [Read the book](https://blackcat-informatics.github.io/purrdf/)
@@ -70,6 +94,7 @@ also builds for `wasm32-unknown-unknown`.
 | Make a document queryable | Structural Markdown and ordered JSON codecs with byte-addressed occurrences, explicit profiles and exact reconstruction. |
 | Exchange graph data | GTS containers with binary payloads; canonical five-table Parquet; graph, tabular and research-object projections with loss records. |
 | Read an immutable snapshot under a budget | Certified segmented storage, authenticated range reads, pinned terms, sparse caches and shared workspace admission through the ordinary dataset/evaluator seams. |
+| Mine processes and plans | POWL 2.0 models, OCEL 2.0 event logs and HTN/FOND synthesis over branchless columnar primitives (`purrdf-process`). |
 
 Start with the [`purrdf`](./crates/purrdf/) facade in Rust. It exposes the RDF
 surface at the root and the other engines as modules. Applications supply their
@@ -209,12 +234,13 @@ registries. The Rust schema compiler also projects shapes into JSON Schema,
 OpenAPI, Pydantic, LinkML, TypeScript and GraphQL, with coverage and loss reports;
 those schema lanes are Rust-only.
 
-The entailment engine implements **all 78 OWL 2 RL rules** and all 18 RDF + RDFS
-patterns. That is rule-table coverage, distinct from entailment conformance:
-on the vendored W3C corpus the chase scores **27 of 27 positive and 23 of 23
-negative**, the latter recording that no unsoundness was found. The additional
-`ext-eq-diff-sym` rule is disclosed in reasoning reports and excluded from those
-rule counts. OWL-Direct supplies an open-world SHOIQ(D) tableau and reasoning
+The entailment engine implements **all 78 OWL 2 RL rules** and all 3 RDF and 18
+RDFS rules (`docs/book/src/entailment-rules.md`: "RDF — 3 of 3 rules implemented",
+"RDFS — 18 of 18 rules implemented"). That is rule-table coverage, distinct from
+entailment conformance: on the vendored W3C corpus the chase scores **27 of 27
+positive and 23 of 23 negative**, the latter recording that no unsoundness was
+found. The additional `ext-eq-diff-sym` rule is disclosed in reasoning reports
+and excluded from those rule counts. OWL-Direct supplies an open-world SHOIQ(D) tableau and reasoning
 services with certificates; a capped search returns `unknown`. RIF-Core and
 entailment-aware SPARQL run alongside the materialization regimes. See
 [the rule inventory](./docs/book/src/entailment-rules.md) and
@@ -232,8 +258,12 @@ parameters and exact logical anchors in JSON, SARIF and the C diagnostic record.
 
 ### Rust
 
-```sh
-cargo add purrdf
+This fork is consumed by git reference, not crates.io (`docs/RELEASE.md`). Pin a
+commit of the repository in `Cargo.toml`:
+
+```toml
+[dependencies]
+purrdf = { git = "https://github.com/seanchatmangpt/purrdf", rev = "<pinned commit>" }
 ```
 
 ```rust
@@ -254,13 +284,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ```
 
 Use the facade's `sparql`, `shapes`, `shex`, `entail`, `retrieval`, `columnar`,
-`json` and `markdown` modules as your application grows.
+`json`, `markdown`, `toml`, `mime`, `glob` and `n3` modules as your application
+grows; `sql`, `duckdb`, `hooks`, `process`, `arrow` and `branchless` are
+re-exported there too, the first three behind the facade's `sql` and `hooks`
+Cargo features (`crates/purrdf/Cargo.toml` `[features]`).
 [More Rust examples](./docs/book/src/getting-started/rust.md).
 
 ### Python
 
 ```sh
-pip install purrdf
+$ pip install purrdf
 ```
 
 ```python
@@ -273,26 +306,27 @@ quads = purrdf.parse(
 print(quads)
 ```
 
-Python 3.13+ wheels carry the native extension. `Store` exposes SPARQL and
-Update; `shapes`, `shex` and `entail` expose validation and reasoning. Dataset
-and GTS columnar export use the native projection.
-[Python guide](./bindings/python/README.md).
+Python 3.13+ wheels carry the native extension (`bindings/python/pyproject.toml`,
+`requires-python = ">=3.13"`). `Store` exposes SPARQL and Update; `shapes`,
+`shex` and `entail` expose validation and reasoning. Dataset and GTS columnar
+export use the native projection. [Python guide](./bindings/python/README.md).
 
 An explicit compatibility layer is available at `purrdf.compat.rdflib`.
 For applications that need the top-level `rdflib` import name:
 
 ```sh
-pip install 'purrdf[rdflib]'
+$ pip install 'purrdf[rdflib]'
 ```
 
-This installs the separate `purrdf-rdflib` distribution with a matching version.
-Its `rdflib` package and genuine rdflib cannot share one environment; keep real
-rdflib environments separate and omit the shadow extra there.
+This installs the separate `purrdf-rdflib` distribution with a matching version
+(`bindings/python-rdflib-shadow/`). Its `rdflib` package and genuine rdflib
+cannot share one environment; keep real rdflib environments separate and omit
+the shadow extra there.
 
 ### JavaScript / WebAssembly
 
 ```sh
-npm install @blackcatinformatics/purrdf
+$ npm install @blackcatinformatics/purrdf
 ```
 
 ```javascript
@@ -310,24 +344,34 @@ const restored = Dataset.parse(dataset.serialize("nquads"), "nquads");
 console.log(restored.size, dataset.id.toString());
 ```
 
-The RDF/JS-shaped API also exposes SPARQL, SHACL, reasoning, projections and
-static RDF 1.2 SVG visualization. Asynchronous queries can use host-provided
-`SERVICE` / `LOAD` resolvers through JSPI. In 3.0, dataset identities and
-generations are `bigint`; use decimal strings in JSON.
-[JavaScript guide](./crates/rdf-wasm/js/README.md).
+The package source lives in `crates/rdf-wasm/js/` (`package.json` name
+`@blackcatinformatics/purrdf`, version `26.10.29`). The RDF/JS-shaped API also
+exposes SPARQL, SHACL, reasoning, projections and static RDF 1.2 SVG
+visualization. Asynchronous queries can use host-provided `SERVICE` / `LOAD`
+resolvers through JSPI. In 3.0, dataset identities and generations are `bigint`;
+use decimal strings in JSON. [JavaScript guide](./crates/rdf-wasm/js/README.md).
 
 ### C and CLI
 
 [`libpurrdf`](./crates/rdf-capi/) exposes parse, serialize, iteration, mutation,
-SPARQL, validation, reasoning and GTS through a panic-safe C ABI. `make capi-build`
-builds the library with cargo-c; `make capi-bundle` prepares a relocatable
-header/library distribution with recipient notices. The committed
-[`purrdf.h`](./crates/rdf-capi/include/purrdf.h) is checked against generated output.
+SPARQL, validation, reasoning and GTS through a panic-safe C ABI. The Makefile's
+`capi-build` target builds the library with cargo-c, and `capi-bundle` prepares
+a relocatable header/library distribution with recipient notices. The committed
+[`purrdf.h`](./crates/rdf-capi/include/purrdf.h) is checked against generated
+output (`make capi-check`).
 
-The [CLI](./crates/cli/) provides `convert`, `query`, `update`, `reason`,
-`entails`, `consistency`, `validate`, `shex`, `describe`, `project`, `lift` and
-`pack verify`. Build it from this repository; the CLI crate is not published
-on crates.io. See [CLI usage](./crates/cli/README.md).
+The [CLI](./crates/cli/) provides `geo`, `glob`, `convert`, `query`, `update`,
+`reason`, `entails`, `consistency`, `validate`, `shex`, `describe`, `project`,
+`lift`, `pack verify`, `shacl`, `rules`, `node-expr` and `shapes lint`
+(`crates/cli/src/cli.rs`, `enum Command`). It is a native-only binary; build it
+from this repository, the CLI crate is `publish = false`:
+
+```sh
+$ cargo build --release -p purrdf-cli
+$ ./target/release/purrdf --help
+```
+
+See [CLI usage](./crates/cli/README.md).
 
 Every parsing surface accepts an explicit document base for relative IRIs.
 An unresolved relative IRI is diagnosed when no explicit or in-document base
@@ -374,25 +418,32 @@ federation resolver, and the core ships no HTTP client.
 | [`purrdf-deflate`](./crates/deflate/) | Native deterministic DEFLATE/gzip. |
 | [`purrdf-ed25519`](./crates/ed25519/) | Ed25519 signing and strict verification. |
 | [`purrdf-stack`](./crates/stack/) | Native/WASM stack admission. |
-| [`purrdf-arrow`](./crates/arrow/) | Cache-line aligned 128-byte wire headers and binary serializers for streaming query results into Arrow IPC buffers. |
+| [`purrdf-arrow`](./crates/arrow/) | CanonArrow columnar egress framing (proprietary 128-byte header, not Arrow IPC). |
 | [`purrdf-wasm`](./crates/rdf-wasm/) | Engine and ESM bindings for JavaScript. |
+| [`purrdf-process`](./crates/process/) | Process mining and planning over branchless columnar primitives: POWL 2.0, OCEL 2.0, HTN/FOND synthesis. |
+| [`purrdf-sql`](./crates/sql/) | SQL-in-RDF AST representation, validation and deterministic compiler. |
+| [`purrdf-duckdb`](./crates/duckdb/) | Embedded DuckDB execution engine, virtual Parquet views and relational-to-RDF row projection. |
+| [`purrdf-hooks`](./crates/hooks/) | RDF-described, SPARQL-driven knowledge derivation hooks (`kh:`). |
+| [`purrdf-branchless`](./crates/branchless/) | Branchless, allocation-free integer primitives ported from BranchlessCInRust. |
 
-The C ABI, CLI, Python extension and test/benchmark tools live in the same
-workspace but are not published as Cargo packages. Shared first-party lexical,
-codec, hashing and signature foundations reduce the external dependency surface;
-each shared job has one enforced home. There are no semantic Cargo features,
-so an install-time feature selection cannot change the carrier's behavior.
+At HEAD every member manifest declares `publish = false` (`docs/RELEASE.md`),
+including the C ABI (`crates/rdf-capi`), the CLI (`crates/cli`), the Python
+extension (`bindings/python`) and the test/benchmark tools (`crates/testkit`,
+`crates/bench`). Shared first-party lexical, codec, hashing and signature
+foundations reduce the external dependency surface; each shared job has one
+enforced home (`make helpers-hygiene`). The facade declares two optional Cargo
+features, `sql` and `hooks`, which add the optional `purrdf-sql`, `purrdf-duckdb`
+and `purrdf-hooks` dependencies (`crates/purrdf/Cargo.toml`, `[features]`).
 
 ## Evidence and performance
 
 The [conformance scoreboard](./docs/CONFORMANCE.md) distinguishes official
 suites, first-party corpora, approved divergences and untested boundaries.
-SPARQL evaluation has **1393 passing**, 0 ledgered.
-SHACL has **129/129 passing** on the vendored W3C SHACL 1.0 test suite, zero ledgered,
-and **590/591 passing** on the vendored W3C SHACL 1.2 test suite.
-The 591st entry, `hasLang-example`, is reported failed: it calls `sparql:hasLang` with two
-arguments where the SPARQL 1.2 grammar takes one.
-
+SPARQL evaluation has **1393 passing**, 0 ledgered. SHACL has **129/129 passing**
+on the vendored W3C SHACL 1.0 test suite, zero ledgered, and **590/591 passing**
+on the vendored W3C SHACL 1.2 test suite. The 591st entry, `hasLang-example`, is
+reported failed: it calls `sparql:hasLang` with two arguments where the SPARQL
+1.2 grammar takes one.
 
 Conformance gates distinguish official suites, first-party frozen corpora and
 explicitly recorded boundaries. The full scoreboard and commands are in
@@ -441,30 +492,33 @@ contracts and the implemented surfaces above are the basis for that growth.
   [Simplified Chinese](https://blackcat-informatics.github.io/purrdf/zh-Hans/).
 - [Browser playground](https://blackcat-informatics.github.io/purrdf/playground/):
   parse, query, validate, serialize and compare graphs locally in the browser.
-- [Migration to 4.0](./docs/MIGRATION-4.0.md), [migration to 3.0](./docs/MIGRATION-3.0.md) and [changelog](./CHANGELOG.md).
+- [Migration to 4.0](./docs/MIGRATION-4.0.md), [migration to 3.0](./docs/MIGRATION-3.0.md)
+  and [changelog](./CHANGELOG.md).
 - [GTS](./docs/GTS-SPEC.md), [PURREMB](./docs/PURREMB.md),
   [RDF 1.2 canonicalization](./docs/RDF12-CANON-PROFILE.md),
   [storage contracts](./crates/rdf-core/STORAGE.md) and
   [release process](./docs/RELEASE.md).
 
 ```sh
-make metadata      # regenerate and verify projections and license bundles
-make check         # formatting, clippy, build, tests and hygiene
-make bench         # report-only microbenchmarks
-make scale-corpus  # deterministic corpus generation
-make lubm          # comparison lane; native Rust generator, pinned external ontology/queries
-make watdiv        # comparison lane; frozen network dataset
+$ make metadata      # regenerate and verify projections and license bundles
+$ make check         # formatting, clippy, build, tests and hygiene
+$ make bench         # report-only microbenchmarks
+$ make scale-corpus  # deterministic corpus generation
+$ make lubm          # comparison lane; native Rust generator, pinned external ontology/queries
+$ make watdiv        # comparison lane; frozen network dataset
 ```
 
-Consumers need stable Rust **1.98** or newer. Contributors use the nightly
-analysis toolchain declared in `rust-toolchain.toml`; the source uses no
-nightly-only features. CI separately enforces the stable MSRV and builds every
-published crate for WASM. Release artifacts use stable Rust.
+Consumers need stable Rust **1.98** or newer (`Cargo.toml`, `[workspace.package]`
+`rust-version`). Contributors use the nightly analysis toolchain declared in
+`rust-toolchain.toml`; the source uses no nightly-only features. CI separately
+enforces the stable MSRV, and the `make wasm` lane builds the release crates
+for WASM. Release artifacts use stable Rust.
 
-The Cargo suite, Python distributions and npm package share one coordinated
-version and follow semantic versioning. The C ABI is separately versioned,
-currently **0.8**, with signature checks and `purrdf_abi_version` at runtime.
-See [contributing](./CONTRIBUTING.md) for the verified commit workflow.
+The workspace version is **26.10.29** (`Cargo.toml`, `[workspace.package]`), matched
+by `bindings/python/pyproject.toml` and `crates/rdf-wasm/js/package.json`. The C ABI
+is separately versioned, currently **0.16** (`PURRDF_ABI_MAJOR`/`MINOR`/`PATCH` in
+`crates/rdf-capi/src/version.rs`), with signature checks and `purrdf_abi_version` at
+runtime. See [contributing](./CONTRIBUTING.md) for the verified commit workflow.
 
 PurRDF is developed by Blackcat Informatics® Inc. and is the library backbone
 of [GMEOW](https://github.com/Blackcat-Informatics/gmeow-ontology).
@@ -482,3 +536,26 @@ texts, recipient notices and provenance inventories.
 [提供中文说明](./docs/LICENSING.zh-Hans.md).
 
 If you use PurRDF in research, please cite [CITATION.cff](./CITATION.cff).
+
+## Repository status
+
+Counts below are taken from the HEAD tree, not the working copy. Source lines are
+newline counts over the HEAD blobs, re-derived with this command (extension substituted
+as needed):
+
+```sh
+git ls-tree -r HEAD | awk -F'\t' '$2 ~ /\.rs$/ {split($1,a," "); print a[3]}' | git cat-file --batch | wc -l
+```
+
+For `.rs` it prints 2,146,123: each blob adds one `cat-file` header line and one
+appended newline (2 x 2,681), leaving 2,140,761 file lines.
+
+| Field | Value |
+| --- | --- |
+| As-of commit | `720d03af` (`git rev-parse HEAD` → `720d03af19081a16b61a5a46b4d3942719a94b34`) |
+| Branch | `main` |
+| Primary language | Rust — 2,140,761 lines in 2,681 `.rs` files (command above); next: `.py` 90,873 lines in 242 files |
+| Active source lines | `.rs` 2,140,761 · `.py` 90,873 · `.mjs` 25,001 · `.h` 4,802 · `.c` 2,455 (same command per extension; `.md` 87,000 and `.ttl` 122,191 counted separately) |
+| Last commit date | 2026-12-05 (`git log -1 --format=%cI` → `2026-12-05T22:27:44-08:00`) |
+| Status | **active** |
+| Evidence | HEAD `720d03af` is "chore: preserve in-flight work (sweep 2026-12-05)", dated three days before this 2026-12-08 sweep; `README.md` itself was last changed 2026-10-27 (`git log -1 --format=%cI -- README.md`). The tree is 20,288 files (`git ls-tree -r --name-only HEAD \| wc -l`). |
